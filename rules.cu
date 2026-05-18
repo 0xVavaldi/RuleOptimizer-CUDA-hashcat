@@ -6,6 +6,8 @@
 #include <thrust/unique.h>
 #include <thrust/execution_policy.h>
 #include <thrust/device_vector.h>
+#include <thrust/distance.h>
+#include <thrust/sequence.h>
 
 #ifdef _WIN32
 #define DLL_EXPORT __declspec(dllexport)
