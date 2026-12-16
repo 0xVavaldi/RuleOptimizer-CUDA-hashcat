@@ -1150,7 +1150,7 @@ void applyPrependFirstChar(char* d_words, uint8_t *d_lengths, int count, int num
 DLL_EXPORT
 void applyAppendLastChar(char* d_words, uint8_t *d_lengths, int count, int numWords, cudaStream_t stream) {
     int blocks = (numWords + THREADS - 1) / THREADS;
-    prependFirstCharKernel<<<blocks, THREADS, 0, stream>>>(d_words, d_lengths, count, numWords);
+    appendLastCharKernel<<<blocks, THREADS, 0, stream>>>(d_words, d_lengths, count, numWords);
 }
 // '
 DLL_EXPORT
