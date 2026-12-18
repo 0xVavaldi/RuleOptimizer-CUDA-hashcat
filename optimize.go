@@ -153,6 +153,9 @@ func generatePhase2(cli CLI) {
 			targetCount,
 			lastBestFitness,
 		)
+		if bestRule.LastFitness == 0 { // no rule adds anything: done
+			break
+		}
 		lastBestFitness = bestRule.LastFitness
 		rules[bestRule.ID-1].LastFitness = 0 // ID starts at 1
 		chosenRuleIDs[bestRule.ID] = struct{}{}
@@ -199,8 +202,11 @@ func processRuleRound(rules []ruleObj, deviceCount int, wordlistBytes *[]byte, w
 	var wg sync.WaitGroup
 	wg.Add(deviceCount)
 
-	currentBestFitnessRule := &rules[0]
-	hashedWords := make([]uint64, lastFitness)
+	// Start from an empty rule with no hits. Starting from &rules[0] made the send loop below skip
+	// every rule in the first round (rules[0].LastFitness equals its Fitness), so the top rule was
+	// "chosen" without being run and its founds were never removed from the target.
+	currentBestFitnessRule := &ruleObj{}
+	hashedWords := make([]uint64, 0)
 
 	for i := 0; i < deviceCount; i++ {
 		go func() {
